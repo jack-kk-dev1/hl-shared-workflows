@@ -1,0 +1,26 @@
+name: Dependency review
+
+# Central policy workflow for Harborline repositories.
+# It is meant to be enforced through an organization ruleset ("Require workflows to pass before merging"),
+# not copied into each repository.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  dependency-review:
+    name: dependency-review
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure
